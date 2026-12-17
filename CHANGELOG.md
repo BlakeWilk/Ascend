@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 beta (2026-12-17)
+
+- Send feedback now opens an email to the developer with a report template and the diagnostic summary.
+
 ## 0.1.1 beta (2026-12-17)
 
 - Class picker: click or tap a card (or its dot) to select it, with a Selected highlight. Works on desktop screens where all four cards fit, and with the keyboard.
