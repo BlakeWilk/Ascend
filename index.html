@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ascend</title>
+<meta name="description" content="Ascend turns real fitness, recovery and money habits into a leveling RPG with classes, quests, gates and ranks.">
+<meta name="theme-color" content="#05070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ascend">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main class="wrap">
+<header class="top">
+<h1 class="brand"><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 92,27 92,73 50,96 8,73 8,27" fill="none" stroke="currentColor" stroke-width="9"/></svg>Ascend</h1>
+<span class="meta" id="sync">Connecting…</span>
+</header>
+<div class="grid">
+
+<section class="win status" aria-label="Status window">
+<div class="sec">[ Status ]</div>
+<div class="st-head">
+<svg class="emb" id="emb" viewBox="0 0 100 100" aria-hidden="true"></svg><button class="pfpb" id="pfpb" data-a="lic" aria-label="Open player license" hidden></button>
+<div class="who"><h2 class="nm"><button class="nmb" id="nm" data-a="lic" aria-label="Open player license">Player</button></h2><div class="ti" id="ti">Awaiting setup</div></div>
+<div class="lv"><small>Level</small><div class="n d" id="lvn">1</div></div>
+</div>
+<div class="bar xp"><i id="xpb"></i></div>
+<div class="xpt"><span id="xpt"></span><span id="rkn"></span></div>
+<button class="clsrow" id="clsrow" data-a="tab" data-id="player"></button>
+<div class="chips">
+<div class="chip"><b class="gold" id="gold">0</b><span>Gold</span></div>
+<div class="chip"><b id="streak">0</b><span>Day streak</span></div>
+<div class="chip"><b id="todayc">0/0</b><span>Dailies today</span></div>
+</div>
+<div class="sg" id="sg"></div>
+<p class="spn" id="spn" hidden></p>
+</section>
+
+<section aria-label="System">
+<div class="tabs" role="tablist">
+<button role="tab" data-a="tab" data-id="today" aria-selected="true">Today</button>
+<button role="tab" data-a="tab" data-id="gates" aria-selected="false">Gates</button>
+<button role="tab" data-a="tab" data-id="player" aria-selected="false">Player</button>
+<button role="tab" data-a="tab" data-id="shop" aria-selected="false">Shop</button>
+<button role="tab" data-a="tab" data-id="settings" aria-selected="false" aria-label="Settings" title="Settings" class="gear"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+</div>
+
+<div class="panel" id="p-today" role="tabpanel">
+<div class="ph"><div><h3 id="dayh">Today</h3><p id="dsub"></p></div><button class="ghost" id="editB" data-a="edit">Edit</button></div>
+<div id="pen"></div>
+<div id="mainq"></div>
+<div id="chains"></div>
+<ul class="list" id="dlist"></ul>
+<div id="chainsB" style="margin-top:var(--s3)"></div>
+<form id="cform" class="form" hidden>
+<input class="w" name="t" type="text" placeholder="Quest name, e.g. Push-ups or No energy drinks" maxlength="60" aria-label="Quest name" required>
+<select name="ty" aria-label="Type"><option value="count">Count toward a number</option><option value="check">Yes / no</option></select>
+<input name="n" type="number" min="0" step="any" placeholder="Target, e.g. 50" aria-label="Target">
+<input name="u" type="text" maxlength="12" placeholder="Unit, e.g. reps" aria-label="Unit">
+<select name="c" aria-label="Which class"><option value="all">All classes</option><option value="fighter">Fighter only</option><option value="ranger">Ranger only</option><option value="monk">Monk only</option><option value="merchant">Merchant only</option><option value="breaker">Chainbreaker only</option></select>
+<select name="g" aria-label="Stat"><option value="str">Strength</option><option value="end">Endurance</option><option value="vit">Vitality</option><option value="dis" selected>Discipline</option><option value="for">Fortune</option></select>
+<button class="btn">Add daily</button>
+</form>
+<p class="note" id="bonus"></p>
+
+</div>
+
+<div class="panel" id="p-gates" role="tabpanel" hidden>
+<div class="ph"><div><h3>Gates</h3></div></div>
+<div id="askC" class="gate act" hidden>
+<form id="askF" class="row" style="display:grid;gap:10px">
+<b class="d" style="font-size:19px">Ask the System for a new gate</b>
+<textarea name="g" maxlength="300" placeholder="Describe a goal, e.g. ‘Run a 5K in under 30 minutes by March’ or ‘Pay off my $2,400 credit card’" aria-label="Goal"></textarea>
+<button class="btn" id="askB">Generate gate</button>
+</form>
+</div>
+<h4>Active</h4><div class="list" id="gact"></div>
+<h4>Open to enter</h4><div class="list" id="gopen"></div>
+<h4>Build your own</h4>
+<form id="gform" class="form">
+<input class="w" name="n" type="text" maxlength="40" placeholder="Gate name, e.g. Sugar Fast" aria-label="Gate name" required>
+<input class="w" name="l" type="text" maxlength="60" placeholder="What you count, e.g. Days with no added sugar" aria-label="Condition" required>
+<input name="t" type="number" min="1" step="any" placeholder="Target" aria-label="Target" required>
+<input name="u" type="text" maxlength="12" placeholder="Unit" aria-label="Unit">
+<input name="d" type="number" min="3" max="365" placeholder="Days allowed" aria-label="Days allowed" required>
+<select name="r" aria-label="Rank"><option>E</option><option>D</option><option selected>C</option><option>B</option><option>A</option><option>S</option></select>
+<button class="btn">Open gate</button>
+</form>
+<h4>History</h4><ul class="mini" id="ghist"></ul>
+</div>
+
+<div class="panel" id="p-player" role="tabpanel" hidden>
+<div class="psub" role="tablist" aria-label="Player sections"><button role="tab" data-a="ps" data-id="classes" aria-selected="true">Classes</button><button role="tab" data-a="ps" data-id="charts" aria-selected="false">Progress</button><button role="tab" data-a="ps" data-id="skills" aria-selected="false">Skills & titles</button><button role="tab" data-a="ps" data-id="stats" aria-selected="false">Stats</button><button role="tab" data-a="ps" data-id="record" aria-selected="false">Record</button></div>
+<div class="psec" data-ps="classes">
+<h4 style="margin-top:0">Classes</h4><div class="list" id="job"></div>
+<section class="setc" id="pPen"><h4 style="margin-top:0">Penalties</h4>
+<label class="meta" style="display:grid;gap:6px;margin-top:10px">Penalty comes from<select id="penSrcS" aria-label="Penalty source"><option value="class">Random from the class I was playing</option><option value="fighter">Random from the Fighter list</option><option value="ranger">Random from the Ranger list</option><option value="monk">Random from the Monk list</option><option value="merchant">Random from the Merchant list</option><option value="breaker">Random from the Chainbreaker list</option><option value="custom">Always my custom penalty</option></select></label>
+<label class="meta" style="display:block;margin-top:10px">Custom penalty</label>
+<form id="pform" class="form" style="grid-template-columns:minmax(0,1fr) auto;margin-top:6px"><input id="penI" name="p" type="text" maxlength="160" placeholder="e.g. 50 pull-ups or no takeout for a week" aria-label="Custom penalty"><button class="btn">Save</button></form>
+<div class="row" style="margin-top:8px"><button class="ghost" data-a="penlists">Browse penalty lists</button></div>
+</section>
+</div>
+<div class="psec" data-ps="charts" hidden>
+<div class="vcls" role="tablist" aria-label="Class charts" id="vcls"></div>
+<div id="vbody"></div>
+</div>
+<div class="psec" data-ps="skills" hidden>
+<h4 style="margin-top:0">Skills</h4><p class="note" style="margin-top:-4px" id="spl"></p><div class="list" id="skills" style="margin-top:10px"></div>
+<h4>Titles</h4><div class="list" id="titles"></div>
+</div>
+<div class="psec" data-ps="stats" hidden>
+<h4 style="margin-top:0">Real stats</h4>
+<div class="list" id="stats"></div>
+<h4>Results</h4><div class="list" id="prog"></div>
+<h4 id="rep">Weekly report</h4><div id="repb"></div>
+<h4 id="assess">Assessment</h4>
+<p class="note" style="margin-top:0" id="assessN"></p>
+<form id="mform" class="form">
+<label class="meta gy" data-for="fighter">Bench max (lb)<input name="bench" type="number" min="0" inputmode="numeric"></label>
+<label class="meta gy" data-for="fighter">Squat max (lb)<input name="squat" type="number" min="0" inputmode="numeric"></label>
+<label class="meta gy" data-for="fighter">Deadlift max (lb)<input name="dead" type="number" min="0" inputmode="numeric"></label>
+<label class="meta gy" data-for="fighter">Overhead press max (lb)<input name="ohp" type="number" min="0" inputmode="numeric"></label>
+<label class="meta bwo" data-for="fighter">Push-ups<input name="push" type="number" min="0" inputmode="numeric"></label>
+<label class="meta bwo" data-for="fighter">Pull-ups<input name="pull" type="number" min="0" inputmode="numeric"></label>
+<label class="meta" data-for="ranger">Mile time (m:ss)<input name="mile" type="text" inputmode="numeric" placeholder="9:45"></label>
+<label class="meta" data-for="ranger">5K time (m:ss)<input name="k5" type="text" inputmode="numeric" placeholder="32:00"></label>
+<label class="meta" data-for="fighter ranger monk breaker">Weight (lb)<input name="weight" type="number" min="50" step="0.1" inputmode="decimal"></label>
+<label class="meta" data-for="merchant">Savings ($)<input name="savings" type="number" min="0" inputmode="decimal"></label>
+<label class="meta" data-for="merchant">High-interest debt ($)<input name="debt" type="number" min="0" inputmode="decimal"></label>
+<label class="meta" data-for="merchant">Credit score<input name="credit" type="number" min="300" max="850" inputmode="numeric"></label>
+<button class="btn w">Log results</button>
+</form>
+<div class="row" style="margin-top:8px"><button class="ghost" data-a="allmeas" id="allmB">Show fields for other classes</button></div>
+</div>
+<div class="psec" data-ps="record" hidden>
+<h4 style="margin-top:0">Record</h4>
+<div class="heat" id="heat" style="margin-top:10px"></div>
+<div class="kpis">
+<div class="chip"><b id="k1">0</b><span>Best streak</span></div>
+<div class="chip"><b id="k2">0</b><span>Perfect days</span></div>
+<div class="chip"><b id="k3">0</b><span>Quests cleared</span></div>
+</div>
+<h4>System log</h4><ul class="mini" id="log"></ul>
+</div>
+
+</div>
+
+<div class="panel" id="p-settings" role="tabpanel" hidden>
+<div class="ph"><div><h3>Settings</h3></div></div>
+<div class="psub ssub" role="tablist" aria-label="Settings sections"><button role="tab" data-a="ss" data-id="s-prof" aria-selected="true">Profile</button><button role="tab" data-a="ss" data-id="s-rem" aria-selected="false">Reminders</button><button role="tab" data-a="ss" data-id="s-q" aria-selected="false">Quests</button><button role="tab" data-a="ss" data-id="s-disp" aria-selected="false">Display</button><button role="tab" data-a="ss" data-id="s-fx" aria-selected="false">Effects</button><button role="tab" data-a="ss" data-id="s-data" aria-selected="false">Data</button><button role="tab" data-a="ss" data-id="s-help" aria-selected="false">Help</button></div>
+<section class="setc" id="s-prof"><h4 style="margin-top:0">Profile and plan</h4><p class="hint" style="margin:0 0 10px" id="sProf"></p><div class="row"><button class="btn" data-a="setup">Edit profile and plan</button><button class="ghost" data-a="lic">View license</button></div></section>
+<section class="setc" id="s-rem" hidden><h4 style="margin-top:0">Reminders</h4><div class="nset">
+<p class="hint" id="nStat" style="margin:4px 0 8px"></p>
+<label class="tg"><input type="checkbox" id="nOn">Send me reminders</label>
+<div class="form" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))">
+<label class="meta" style="display:grid;gap:4px">Morning briefing<input type="time" id="nMor"></label>
+<label class="meta" style="display:grid;gap:4px">Evening check<input type="time" id="nEve"></label>
+<label class="meta" style="display:grid;gap:4px">Training reminder<input type="time" id="nWkT"></label>
+</div>
+<label class="tg"><input type="checkbox" id="nWk">Remind me on training days</label>
+<div id="nPrevW" hidden><p class="meta" style="margin:8px 0 6px">Coming up</p><ul class="mini" id="nPrev"></ul></div>
+<div class="row" style="margin-top:8px"><button class="ghost" data-a="ntest" id="nTest" hidden>Send a test</button></div>
+</div></section>
+<section class="setc" id="s-q" hidden><h4 style="margin-top:0">Daily quests</h4><p class="note" style="margin-top:0" id="togh">Daily quests</p>
+<div id="togs"></div>
+<div id="rotW"><h4>Rotating quests</h4><p class="note" style="margin-top:0" id="roth"></p><div class="avrow" style="margin-top:0"><span class="meta">How many rotate in each day</span><div class="row" style="gap:6px" id="rotN"></div></div><div id="pools" style="margin-top:8px"></div></div>
+<div class="row" style="margin-top:6px"><button class="ghost" data-a="qreset">Reset this class to its defaults</button></div>
+</section>
+<section class="setc" id="s-disp" hidden><h4 style="margin-top:0">Display</h4><div class="avrow" style="margin-top:0"><span class="meta">Living background</span><div class="row" style="gap:6px" id="dBg"><button class="jp" data-a="dset" data-id="bg|full">Full</button><button class="jp" data-a="dset" data-id="bg|calm">Calm</button><button class="jp" data-a="dset" data-id="bg|off">Off</button></div></div>
+<div class="avrow"><span class="meta">Background scene</span><button class="jp" id="scAuto" data-a="scene" data-id="auto" style="justify-self:start">Match my class (evolves as I rank up)</button><div id="scGrid" class="scgrid"></div></div>
+<div class="avrow"><span class="meta">Login screen when Ascend opens</span><div class="row" style="gap:6px"><button class="jp" data-ob="login|on">On</button><button class="jp" data-ob="login|off">Off</button><button class="jp" data-ob="loginprev">Preview</button></div></div><div class="avrow"><span class="meta">Text size</span><div class="row" style="gap:6px" id="dTx"><button class="jp" data-a="dset" data-id="text|normal">Normal</button><button class="jp" data-a="dset" data-id="text|large">Large</button></div></div></section>
+<section class="setc" id="s-fx" hidden><h4 style="margin-top:0">Effects</h4><div class="avrow" style="margin-top:0"><span class="meta">Level-up moments</span><div class="row" style="gap:6px;flex-wrap:wrap" id="fxMode"><button class="jp" data-a="fxset" data-id="mode|full">Full</button><button class="jp" data-a="fxset" data-id="mode|light">Light</button><button class="jp" data-a="fxset" data-id="mode|off">Off</button></div><p class="meta" id="fxModeN" style="margin:0"></p></div><div class="avrow"><span class="meta">Style</span><div class="row" style="gap:6px;flex-wrap:wrap" id="fxTheme"><button class="jp" data-a="fxset" data-id="theme|earned">Class that earned it</button><button class="jp" data-a="fxset" data-id="theme|main">Always my main class</button></div></div><label class="tg"><input type="checkbox" data-fx="snd">Sound</label><div class="avrow" id="fxVolW"><span class="meta">Volume</span><div class="row" style="gap:6px;flex-wrap:wrap" id="fxVol"><button class="jp" data-a="fxset" data-id="vol|0">Low</button><button class="jp" data-a="fxset" data-id="vol|1">Medium</button><button class="jp" data-a="fxset" data-id="vol|2">High</button></div></div><label class="tg"><input type="checkbox" data-fx="vib">Vibration</label><div class="avrow"><span class="meta">Motion</span><div class="row" style="gap:6px;flex-wrap:wrap" id="fxMot"><button class="jp" data-a="fxset" data-id="motion|auto">Match my phone</button><button class="jp" data-a="fxset" data-id="motion|reduced">Reduced</button><button class="jp" data-a="fxset" data-id="motion|full">Full</button></div></div><label class="tg"><input type="checkbox" data-fx="voice">System voice lines</label><label class="tg"><input type="checkbox" data-fx="skip">Tap to skip a moment</label><div class="avrow"><span class="meta">Preview as</span><div class="row" style="gap:6px;flex-wrap:wrap" id="fxPcls"></div></div><div class="avrow"><span class="meta">Preview</span><div class="row" style="gap:6px;flex-wrap:wrap" id="fxPrev"><button class="jp" data-a="fxprev" data-id="level">Level up</button><button class="jp" data-a="fxprev" data-id="rank">Rank up</button><button class="jp" data-a="fxprev" data-id="job">Job change</button><button class="jp" data-a="fxprev" data-id="cls">Class level</button><button class="jp" data-a="fxprev" data-id="goal">Milestone</button><button class="jp" data-a="fxprev" data-id="swap">Class change</button></div></div></section>
+<section class="setc" id="s-data" hidden><h4 style="margin-top:0">Data and backup</h4><p class="hint" style="margin:0 0 10px" id="sData"></p>
+<div class="row" style="gap:6px"><button class="ghost" data-a="copy">Copy save data</button><button class="ghost" data-a="dl">Download backup</button><button class="ghost" data-a="imp">Import save data</button></div>
+<div class="row" style="gap:6px;margin-top:10px"><button class="ghost dang" data-a="phwipe">Delete all photos</button><button class="ghost dang" data-a="reset">Erase progress</button></div></section>
+<section class="setc" id="s-help" hidden><h4 style="margin-top:0">Help</h4><div class="stat" style="margin-bottom:12px"><div class="sh"><div class="tt"><b>Beta test</b><div class="meta">Ascend <span id="appVer">v0.1.0 beta</span> · <span id="errN"></span></div></div></div><p class="hint" style="margin:0">Spotted a bug or have an idea? Send feedback. It adds a short diagnostic summary (version, device, class and level, recent errors) with no personal details.</p><div class="row" style="gap:6px;margin-top:8px"><button class="btn" data-beta="fb">Send feedback</button><button class="ghost" data-beta="diag">Copy diagnostic info</button><button class="ghost" data-beta="clearerr">Clear error log</button></div><div class="row" style="gap:6px;margin-top:6px"><button class="ghost" data-ob="tour">Replay the tour</button></div></div><details class="fold hf"><summary>Start-up, tour and first gate</summary><p>New players see the awakening, pick a class, then fill in setup. A short guided tour then moves through Today, Gates, Player, Shop and Settings, followed by the First Steps tutorial gate: clear a daily quest, open your Hunter license and start your first main quest for +150 XP, +50 gold and the Awakened title. You can replay the tour from the Beta test card at the top of Help. Each time Ascend opens, your license is scanned and today’s status is shown. Turn that off in Settings → Display.</p></details><details class="fold hf"><summary>Getting started</summary><p>Your main class sets your daily quests and training plan. Finish them each day for XP and gold, and keep your streak alive. The main quest opens on its own screen with Start quest.</p></details><details class="fold hf"><summary>Quest labels</summary><p>Every quest, session and gate shows the class it belongs to. Core quests (sleep, water, steps and protein) come with every class. Each class adds its own: Fighter gets lifting, calories and zone 2 cardio. Ranger gets runs, long walks and stretching. Monk gets yoga and mobility, walks, meditation, a journal and a bedtime. Merchant gets money sessions, the spending log, income work and the 24-hour rule. The Chainbreaker subclass, when it’s on, adds staying free, replacement habits and the evening check-in to whichever class you play. You can add another class’s quest in Settings → Quests, and it keeps its label.</p></details><details class="fold hf"><summary>XP, levels and ranks</summary><p>Every daily quest, workout and gate gives XP and gold. XP goes to your player level and to the class you are playing. Level-ups get further apart as you climb, and your rank moves from E to S at levels 10, 20, 35, 50 and 75.</p></details><details class="fold hf"><summary>Partial credit</summary><p>Getting close still pays. A quest scores by how close you got, so 6 of 7.5 hours of sleep earns much more than 3. Under 20% earns nothing, and finishing a quest pays a 20% bonus.</p></details><details class="fold hf"><summary>The clear line</summary><p>A quest counts toward your streak and keeps you safe from penalties once it reaches the clear line: 90% of its goal at E-rank, rising to 100% at S-rank.</p></details><details class="fold hf"><summary>The all-clear bonus</summary><p>Get every daily past the clear line for a +50 XP, +25 gold all-clear bonus. Anything below it at midnight brings a penalty. The clear line rises with your rank: E 90%, D 92%, C 94%, B 96%, A 98%, S 100%.</p></details><details class="fold hf"><summary>Targets that grow</summary><p>Count targets like steps rise automatically when you hit them 6 days out of 7, so the System keeps pushing you.</p></details><details class="fold hf"><summary>Classes and job changes</summary><p>Each class has its own plan, level, rank, skills and job path. Your main class is the default; play another class for a day or a week from Player → Classes to level it too. Job changes come at class levels 10, 25, 45 and 70, unlocked by a trial.</p></details><details class="fold hf"><summary>Class skills</summary><p>Each class has its own skill tree. Class levels give that class skill points, and skills only work while you play that class.</p></details><details class="fold hf"><summary>Logging a workout</summary><p>Open the main quest and work through one exercise at a time. Tap a box as you finish each set, enter the weight and reps, and the rest timer starts on its own.</p></details><details class="fold hf"><summary>Training progression</summary><p>Lifts use double progression: hit the top of the rep range on every set and the next session adds weight. Every fifth week is a lighter deload week. 10–20 hard sets per muscle each week is the usual range for growth, and the weekly set counts fill in as you log.</p></details><details class="fold hf"><summary>Stats and grades</summary><p>Every stat comes from a number you actually measured, so training raises them only when your tests improve. Log new results under Player → Stats. Grades run from E to S.</p></details><details class="fold hf"><summary>How stats are scored</summary><p>Strength (gym): your estimated maxes on the big three divided by body weight, updated from logged working sets; about 6.3× body weight is S-rank. Strength (bodyweight): each push-up in your best set is +1 and each pull-up +3. Endurance: your better score of mile and 5K time; a 7:00 mile or 20-minute 5K is S-rank. Vitality: average 8 hours of sleep for up to 60, and close the gap to your goal weight for up to 40. Discipline: your average daily completion over the last 28 days. Fortune: each month of bills you have saved is +20, up to 80, and paying high-interest debt down to zero is the last 20.</p></details><details class="fold hf"><summary>Sunday tests</summary><p>Every Sunday, log new results under Player → Stats. Weigh in first thing in the morning. Fighters in the gym only need a weigh-in, since lift maxes update from logged sets; enter a max only if you test a true one. Bodyweight Fighters test max push-ups and pull-ups. Rangers time a mile or a 5K. Monks just weigh in, because sleep and meditation come from dailies. Merchants log savings and what’s left on high-interest debt.</p></details><details class="fold hf"><summary>Gates</summary><p>Gates are multi-week challenges with real targets and a deadline. Each class has its own chain, and you can build your own. Clear one for big XP, gold and a title. Let one expire and it breaks. Goals based on a test, like push-ups, update when you log a new result.</p></details><details class="fold hf"><summary>Level-up moments</summary><p>Level ups, rank ups and job changes play a full-screen moment in your class’s style: the Fighter forge, the Ranger trail, the Monk’s stillness and the Merchant’s fortune. Chainbreaker uses its own colours. Class level ups and milestones show as a banner or card that doesn’t stop you. Settings → Effects controls it all: Full, Light (banners only) or Off (classic pop-ups), sound and volume, vibration, motion, System voice lines, tap to skip, and whether moments follow the class that earned them or always your main class. Switching your playing or main class plays a short class-change moment that clears itself. You can preview every moment for any class there.</p></details><details class="fold hf"><summary>Rotating quests</summary><p>Each main class has a pool of 10–12 extra quests, such as dead hangs for Fighter, hill walks for Ranger, reading for Monk and no-spend days for Merchant. Each day a few rotate into Today alongside your fixed class quests. Settings → Quests sets how many rotate in (0–4, default 2) and lets you switch any of them off. Rotating quests count toward your daily clear like any other.</p></details><details class="fold hf"><summary>Progress and class goals</summary><p>Player → Progress has a page for each main class. It opens with that class’s goals: milestone ladders such as a 225 lb bench, a sub-9:00 mile, 1,000 minutes meditated or a $1,000 emergency fund. They track themselves from your quests and the results you log on the Stats tab, and each new milestone pays XP to that class plus gold, even when you’re playing another class. Below the goals are the class charts. Fighter: a muscle map coloured by hard sets a week over the last 4 weeks (D 1–3, C 4–7, B 8–11, A 12–17, S 18+); tap a muscle for its numbers. Plus weekly volume and estimated maxes. Ranger: steps, training mix, mile and 5K pace, and a trail of miles walked. Monk: sleep, a 12-week meditation grid and 30-day habit rings. Merchant: savings vs debt and net worth, a balance sheet, your credit score, spending against your budget and income work. Charts fill in from your quests and from results you log on the Stats tab.</p></details><details class="fold hf"><summary>Chainbreaker: quitting</summary><p>Chainbreaker is a subclass you turn on or off in Player → Classes. While it’s on, its quests and the Chains card join your main class. Add each habit you are quitting from the Chains card on Today. Every day free counts up, with milestones at 1, 3, 7, 14, 30, 60, 90, 180 and 365 days that pay big XP. Your clean days keep counting whatever class you play, and turning the subclass off keeps your quits and clean days.</p></details><details class="fold hf"><summary>Chainbreaker: urges and slips</summary><p>When a craving hits, tap Beat an urge, note what set it off, and ride it out with the 10-minute timer or your replacement habit. If you slip, log it honestly: there’s no penalty, your counter starts again, and your best streak, milestones and rank stay. Your top trigger of the week shows on the Chains card.</p></details><details class="fold hf"><summary>Chainbreaker: safety and support</summary><p>Stopping alcohol, benzodiazepines, opioids or some other drugs suddenly can be dangerous, so talk to a doctor first. Need support on the Chains card has the free SAMHSA helpline (1-800-662-4357) and the 988 crisis line in the US.</p></details><details class="fold hf"><summary>Penalties</summary><p>Miss the clear line on your dailies and the System gives you a penalty quest that halves XP and gold until you finish it. Choose where penalties come from in Player → Classes → Penalties, or tap Change on the penalty to swap it for any class’s penalty, a random one or your own.</p></details><details class="fold hf"><summary>Shields and streaks</summary><p>Your streak counts days in a row where every daily passed. A shield from the Shop blocks one missed day.</p></details><details class="fold hf"><summary>Gold, items and rewards</summary><p>Items in the Shop change how the System treats you. Rewards are real treats you set yourself. Put a real price on each one, so fun money only goes out once you’ve earned it.</p></details><details class="fold hf"><summary>Record calendar</summary><p>Player → Record shows the last four weeks, oldest first. Today is outlined. Bright means every daily cleared, and red means missed.</p></details><details class="fold hf"><summary>Weekly report</summary><p>Every Sunday the System reviews your week: what went up, what slipped and one change for next week.</p></details><details class="fold hf"><summary>Player license</summary><p>Tap your name to open your license. It renews with every rank-up. Its colour follows your rank, and the card takes the colour of the class you are playing.</p></details><details class="fold hf"><summary>Your drawn avatar</summary><p>An original anime character of you that wears your class gear and glows in your class colour. Its eyes light up once that class reaches B-rank. When Ascend runs inside Claude, Read my features sends one photo to Claude to pick your hair, eyes, skin tone, facial hair and glasses. The photo isn’t saved, and you can fix anything it gets wrong.</p></details><details class="fold hf"><summary>Your anime portrait</summary><p>Upload an anime image of yourself and the System frames it in your class colour. It stays on this device.</p></details><details class="fold hf"><summary>Progress photos</summary><p>Take one every few weeks in the same spot and light, framed the same way, so Day 1 vs now lines up. Photos stay on this device and are never uploaded.</p></details><details class="fold hf"><summary>Display</summary><p>Calm keeps the background scene but stops the motion. Off saves the most battery. Background scene lets you show any class’s scene without changing the class you play. Each stage unlocks when that class reaches the rank, and the app’s colours follow the scene you pick.</p></details><details class="fold hf"><summary>Reminders</summary><p>Turn on System reminders in Settings → Reminders. In the Android app they arrive even when Ascend is closed. On a website they only show while the app is open.</p></details><details class="fold hf"><summary>Backing up</summary><p>Use Copy save data or Download backup now and then, and keep the copy somewhere safe. Restore it with Import save data on any device. Photos aren’t included in backups.</p></details><details class="fold hf"><summary>Making an anime image of yourself</summary><p>Open an AI image app that can redraw photos, such as ChatGPT or Gemini, add a full-body photo and paste this prompt. Then upload the result in your license under Hunter portrait.</p><p class="artq" id="artQ" style="margin:0 var(--s3) 8px">Redraw this person as a modern action anime character, full body, same face, hairstyle, build and proportions as the photo. Sharp clean line art, dark high-contrast cel shading, cool blue and violet rim lighting, faint glowing aura, serious determined expression, dark fitted training gear, dark background with drifting light particles. Portrait orientation, 4:5.</p><div style="padding:0 var(--s3) var(--s3)"><button class="ghost" data-a="artcopy">Copy prompt</button></div></details><p class="hint" style="margin:12px 0 0">Ascend is a game for motivation, not medical or financial advice. The training plan is general guidance: stop if something hurts sharply, and check with a doctor before starting a new program or if you have a health condition. Money targets are budgeting habits, not financial advice.</p><p class="hint" style="margin:10px 0 0">Ascend · beta<br>Inside Claude, progress saves to your Claude account. As a web app, it saves on this device. Photos always stay on this device.</p></section>
+</div>
+
+<div class="panel" id="p-shop" role="tabpanel" hidden>
+<div class="ph"><div><h3>Shop</h3><p>You have <b class="gold" id="gold2">0</b> gold.</p></div></div>
+<div class="list" id="items"></div>
+<h4>Rewards</h4>
+<ul class="list" id="rlist"></ul>
+<form id="rform" class="form">
+<input class="w" name="t" type="text" placeholder="New reward" maxlength="80" aria-label="Reward" required>
+<label class="meta">Gold cost<input name="c" type="number" min="1" value="200" inputmode="numeric"></label>
+<label class="meta">Real cost ($)<input name="u" type="number" min="0" value="0" inputmode="decimal"></label>
+<button class="btn" style="align-self:end">Add</button>
+</form>
+<h4>Claimed</h4><ul class="mini" id="hlist"></ul>
+</div>
+</section>
+</div>
+</main>
+
+<section id="setup" hidden aria-label="Player setup">
+<form class="sf" id="setupF">
+<div><h2 id="sTitle">The System has chosen you.</h2><p class="meta" style="font-size:15px" id="sSub">From now on your training, sleep and money are measured. Enter your real numbers and it will build your plan from them. Blank fields use safe defaults, and you can change all of it later.</p></div>
+<h3>Player</h3>
+<div class="fg">
+<label class="f">Name<input name="name" type="text" maxlength="24" required></label>
+<label class="f">What you're working toward<small>Used when you ask the System for new gates</small><input name="goal" type="text" maxlength="160" value="Get healthier and fitter, and build a healthy bank account"></label>
+</div>
+<h3>Main class</h3>
+<p class="meta" style="margin:-8px 0 0;font-size:14px">Your class decides your plan, your dailies, your gates and your skills. You can play the others any day and switch your main class later.</p>
+<div class="cls" id="clsOpts"></div>
+<p class="meta" id="sNeed" style="font-size:14px;margin:0"></p>
+<h3>Training <span class="meta" style="font-weight:400">· Fighter, Ranger, Monk</span></h3>
+<p class="meta" style="margin:-8px 0 0;font-size:14px">Guesses are fine. Your logged sets will correct the numbers within a week or two.</p>
+<div class="fg">
+<label class="f">Where you train<select name="equip"><option value="gym">Full gym</option><option value="bw">Bodyweight only</option></select></label>
+<label class="f">Lifting days per week<select name="days"><option value="3">3: full body</option><option value="4">4: upper / lower</option><option value="5" selected>5: push, pull, legs, upper, lower</option><option value="6">6: push, pull, legs ×2</option></select></label>
+<label class="f gy">Bench press max (lb)<small>Best guess at one rep. Sets your starting weights.</small><input name="bench" type="number" min="0" inputmode="numeric"></label>
+<label class="f gy">Squat max (lb)<input name="squat" type="number" min="0" inputmode="numeric"></label>
+<label class="f gy">Deadlift max (lb)<input name="dead" type="number" min="0" inputmode="numeric"></label>
+<label class="f gy">Overhead press max (lb)<input name="ohp" type="number" min="0" inputmode="numeric"></label>
+<label class="f">Max push-ups<small>Can't do one? Enter 0.</small><input name="push" type="number" min="0" inputmode="numeric" placeholder="10"></label>
+<label class="f">Max pull-ups<small>0 is fine; you'll start with rows.</small><input name="pull" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<label class="f">Mile time (m:ss)<small>Leave blank if you can't run a full mile yet.</small><input name="mile" type="text" inputmode="numeric" placeholder="11:30"></label>
+<label class="f">5K time (m:ss)<small>Optional, used by Rangers.</small><input name="k5" type="text" inputmode="numeric" placeholder="32:00"></label>
+<label class="f">Weight (lb)<input name="weight" type="number" min="50" step="0.1" inputmode="decimal"></label>
+<label class="f">Goal weight (lb)<small>Leave blank to skip weight goals.</small><input name="goalW" type="number" min="50" step="0.1" inputmode="decimal"></label>
+<label class="f">Bedtime target<input name="bed" type="time" value="22:30"></label>
+<label class="f">Sleep goal (hours)<input name="sleepT" type="number" min="5" max="10" step="0.5" value="7.5"></label>
+<label class="tg"><input type="checkbox" name="calon" checked>Track calories (target set from your weight and goal)</label>
+</div>
+<h3>Treasury <span class="meta" style="font-weight:400">· Merchant, and your spending log</span></h3>
+<div class="fg">
+<label class="f">Monthly take-home pay ($)<input name="income" type="number" min="0" inputmode="decimal"></label>
+<label class="f">Monthly fixed bills ($)<small>Rent, utilities, phone, insurance, car, minimum payments, groceries.</small><input name="fixed" type="number" min="0" inputmode="decimal"></label>
+<label class="f">Savings goal (% of pay)<input name="saveRate" type="number" min="0" max="80" value="20"></label>
+<label class="f">Current savings ($)<input name="savings" type="number" min="0" inputmode="decimal"></label>
+<label class="f">High-interest debt ($)<small>Credit cards, payday loans. 0 if none.</small><input name="debt" type="number" min="0" inputmode="decimal"></label>
+</div>
+<div class="row"><button class="btn" id="sBtn">Accept</button><button class="ghost" type="button" data-a="setupX" id="sX" hidden>Cancel</button></div>
+</form>
+</section>
+
+<div class="modal" id="modal" hidden><div class="mwin" id="mwin" role="dialog" aria-modal="true" aria-labelledby="mhd"><div class="mhead" id="mhd">Notification</div><div id="mbody"></div><div class="mact" id="mact"></div></div></div>
+<div class="modal sheetw" id="sheet" hidden><div class="mwin" role="dialog" aria-modal="true" aria-labelledby="shh"><div class="mhead" id="shh">Quest</div><div id="shb"></div><div class="mact"><button class="btn" data-a="shx">Done</button></div></div></div>
+<section id="qs" hidden aria-label="Quest screen">
+<div class="qsw">
+<div class="qtop"><button class="ghost" data-a="qsx">‹ Today</button><div class="tt"><div class="meta" id="qsS"></div><h2 id="qsT"></h2></div><span class="meta" id="qsN"></span></div>
+<div class="bar" style="margin-top:12px"><i id="qsBar"></i></div>
+<div class="qchips" id="qsC"></div>
+<div class="win qcard" id="qsB"></div>
+</div>
+<div class="rest" id="rest" role="timer" hidden><div><span class="meta" id="restL"></span><b class="d" id="restC"></b></div><button class="ghost" data-a="rest30">+30 s</button><button class="ghost" data-a="restx">Skip</button></div>
+<div class="qnav"><button class="ghost" data-a="qsprev" id="qsP">Previous</button><button class="btn big" data-a="qsnext" id="qsNx">Next exercise</button></div>
+</section>
+<section id="lic" hidden role="dialog" aria-modal="true" aria-label="Player license">
+<div class="licw">
+<div class="lictop"><button class="ghost" data-a="licx">‹ Back</button><span class="meta">Tap the card to flip it</span></div>
+<div class="card3d"><button class="flip" id="licc" data-a="licflip" aria-label="Flip license to the back"><span class="face front" id="licF"></span><span class="face back" id="licB" aria-hidden="true"></span></button></div>
+<div id="licX"></div>
+</div>
+</section>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button class="btn" id="tundo" data-a="undo">Undo</button>
+
+<script src="js/config.js"></script>
+<script src="js/features/backgrounds.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/core/rules.js"></script>
+<script src="js/core/progress.js"></script>
+<script src="js/ui/notices.js"></script>
+<script src="js/features/avatar.js"></script>
+<script src="js/features/photos.js"></script>
+<script src="js/features/reminders.js"></script>
+<script src="js/features/chainbreaker.js"></script>
+<script src="js/features/charts.js"></script>
+<script src="js/features/goals.js"></script>
+<script src="js/features/moments.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/features/onboarding.js"></script>
+<script src="js/ui/events.js"></script>
+<script src="js/features/beta.js"></script>
+</body>
+</html>
