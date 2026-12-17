@@ -130,7 +130,13 @@ setInterval(() => {
 }, 1500);
 
 // Ask the browser not to clear Ascend's storage.
-if (!IN_CLAUDE && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+// Asked once the player has set up, so a browser that shows a prompt for it doesn't do so on first open.
+let persistAsked = false;
+setInterval(() => {
+  if (persistAsked || IN_CLAUDE || !S || !S.prof || !(navigator.storage && navigator.storage.persist)) return;
+  persistAsked = true;
+  navigator.storage.persist().catch(() => {});
+}, 5000);
 
 // Offline support and updates (only when hosted, never inside Claude).
 if (

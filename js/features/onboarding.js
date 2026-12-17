@@ -256,14 +256,14 @@ const OB = (() => {
     const r = open(
       '<div class="ob-scr ob-top"><div class="sys ob-sys">[ SYSTEM ] PLAYER REGISTERED</div><div class="ob-ttl ob-mid">Choose your path</div>' +
         '<p class="ob-p">Each class turns one part of your life into quests. You can switch later, and play another class for a day or a week.</p>' +
-        '<div class="ob-cards" id="obCards">' +
+        '<div class="ob-cards" id="obCards" role="radiogroup" aria-label="Choose your class">' +
         PICK.map(
           ([k, tag, L]) =>
-            '<div class="ob-card" style="--c:' +
+            '<div class="ob-card" role="radio" tabindex="0" aria-checked="false" style="--c:' +
             PAL[k][0] +
             '" data-c="' +
             k +
-            '"><div class="ob-em">' +
+            '"><span class="ob-selt">Selected</span><div class="ob-em">' +
             EMB[k] +
             '</div><h3>' +
             CLASSES[k].n +
@@ -279,28 +279,85 @@ const OB = (() => {
         ).join('') +
         '</div>' +
         '<div class="ob-dots" id="obDots">' +
-        PICK.map((_, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join('') +
+        PICK.map(
+          (p, i) =>
+            '<button class="' + (i ? '' : 'on') + '" data-i="' + i + '" aria-label="' + CLASSES[p[0]].n + '"></button>',
+        ).join('') +
         '</div>' +
         '<button class="btn ob-big" id="obPick">Begin as Fighter</button><p class="meta" style="margin-top:8px">Chainbreaker, for quitting a habit, can be switched on later.</p></div>',
     );
-    let cur = 'fighter';
-    tint(cur);
+    let cur = 'fighter',
+      fromScroll = false;
     const cards = document.getElementById('obCards'),
-      dots = [...document.getElementById('obDots').children];
-    const sync = () => {
-      const w = cards.firstElementChild.getBoundingClientRect().width + 12,
-        i = Math.max(0, Math.min(3, Math.round(cards.scrollLeft / w)));
-      dots.forEach((d, j) => (d.className = j === i ? 'on' : ''));
+      dots = [...document.getElementById('obDots').children],
+      list = [...cards.children];
+    // Select a class: highlight its card and dot, recolour the screen and the button.
+    const select = (i, scroll) => {
+      i = Math.max(0, Math.min(PICK.length - 1, i));
       cur = PICK[i][0];
+      list.forEach((c, j) => {
+        c.classList.toggle('sel', j === i);
+        c.setAttribute('aria-checked', j === i);
+      });
+      dots.forEach((d, j) => (d.className = j === i ? 'on' : ''));
       tint(cur);
       document.getElementById('obPick').textContent = 'Begin as ' + CLASSES[cur].n;
+      if (scroll && cards.scrollWidth > cards.clientWidth + 4) {
+        fromScroll = true;
+        list[i].scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+        setTimeout(() => (fromScroll = false), 600);
+      }
     };
-    cards.addEventListener('scroll', sync, { passive: true });
+    select(0);
+    // On a phone, swiping the cards selects the one in the middle.
+    cards.addEventListener(
+      'scroll',
+      () => {
+        if (fromScroll || cards.scrollWidth <= cards.clientWidth + 4) return;
+        const mid = cards.getBoundingClientRect().left + cards.clientWidth / 2;
+        let best = 0,
+          d = 1e9;
+        list.forEach((c, j) => {
+          const r = c.getBoundingClientRect(),
+            dist = Math.abs(r.left + r.width / 2 - mid);
+          if (dist < d) {
+            d = dist;
+            best = j;
+          }
+        });
+        if (PICK[best][0] !== cur) select(best);
+      },
+      { passive: true },
+    );
+    // Tap or click a card, or a dot, to select it. Arrow keys and Enter work too.
     cards.addEventListener('click', (e) => {
       const c = e.target.closest('.ob-card');
-      if (c) c.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+      if (c) select(list.indexOf(c), true);
     });
-    [...cards.children].forEach((c, i) =>
+    dots.forEach((d, j) => (d.onclick = () => select(j, true)));
+    cards.addEventListener('keydown', (e) => {
+      const i = PICK.findIndex((p) => p[0] === cur);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        select(i + 1, true);
+        list[Math.min(3, i + 1)].focus();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        select(i - 1, true);
+        list[Math.max(0, i - 1)].focus();
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        const c = e.target.closest('.ob-card');
+        if (c) select(list.indexOf(c));
+      } else if (e.key === 'Enter') {
+        const c = e.target.closest('.ob-card');
+        if (c) {
+          select(list.indexOf(c));
+          document.getElementById('obPick').click();
+        }
+      }
+    });
+    list.forEach((c, i) =>
       A(
         c,
         [

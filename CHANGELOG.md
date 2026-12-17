@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 beta (2026-12-17)
+
+- Class picker: click or tap a card (or its dot) to select it, with a Selected highlight. Works on desktop screens where all four cards fit, and with the keyboard.
+- The browser's "keep storage" request now waits until after setup, so Firefox no longer shows a prompt on first open.
+
 ## 0.1.0 beta (2026-12-16)
 
 First beta.

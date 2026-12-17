@@ -13,8 +13,10 @@ FX = "(()=>{const h=document.querySelector('#fxhost');if(h){const o=h.shadowRoot
 
 
 def clear(pg, secs=6):
-    """Dismiss notices and tap through moments, like a player would."""
+    """Dismiss notices and sheets and tap through moments, like a player would."""
     for _ in range(int(secs / 0.3)):
+        if pg.is_visible('#sheet'):
+            pg.click('#sheet [data-a=shx]')
         if pg.is_visible('#modal'):
             pg.click('#mact .btn:last-child')
         pg.evaluate(FX)
@@ -46,6 +48,9 @@ def main():
         clear(page, 10)
 
         page.locator('#dlist .qrb').first.click()
+        page.wait_for_timeout(400)
+        if page.is_visible('#sheet'):  # count quests open a logging sheet
+            page.click('#sheet [data-a=shx]')
         clear(page, 4)
 
         for tab in ['today', 'gates', 'player', 'shop']:
