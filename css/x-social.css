@@ -1,0 +1,116 @@
+/* x-social styles: party mode and tester rankings */
+.xsoc-list {
+  margin-top: var(--s3);
+}
+.xsoc-mem {
+  background: var(--pan);
+  border: 1px solid var(--line);
+  padding: var(--s3);
+  display: grid;
+  gap: 6px;
+}
+.xsoc-me {
+  border-color: var(--glow);
+}
+.xsoc-top b {
+  font-family: var(--disp);
+  font-size: var(--t3, 1.1rem);
+}
+.xsoc-mid {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.xsoc-x {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 0 10px;
+}
+.xsoc-strip,
+.xsoc-days {
+  display: inline-flex;
+  gap: 3px;
+}
+.xsoc-strip i,
+.xsoc-days i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
+}
+.xsoc-strip i.full,
+.xsoc-days i.gok {
+  background: var(--glow);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--glow) 70%, transparent);
+}
+.xsoc-strip i.part {
+  background: color-mix(in srgb, var(--glow) 40%, transparent);
+}
+.xsoc-strip i.miss,
+.xsoc-days i.gfail {
+  background: var(--red);
+  border-color: var(--red);
+}
+.xsoc-days i.gwait {
+  background: transparent;
+  border-style: dashed;
+}
+.xsoc-strip i.unk {
+  background: transparent;
+  border-style: dotted;
+}
+.xsoc-grow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.xsoc-gn {
+  overflow-wrap: anywhere;
+}
+.xsoc-code input {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.xsoc-offer {
+  margin-bottom: var(--s3);
+}
+.xsoc-new {
+  margin-top: 0;
+}
+.xsoc-past {
+  margin-top: var(--s3);
+}
+.xsoc-sort {
+  margin: var(--s3) 0;
+}
+.xsoc-sort .pill {
+  padding: 0 12px;
+}
+.xsoc-board li.xsoc-mine {
+  background: color-mix(in srgb, var(--glow) 14%, transparent);
+  margin: 0 calc(-1 * var(--s3));
+  padding-left: var(--s3);
+  padding-right: var(--s3);
+}
+.xsoc-pos {
+  display: inline-block;
+  min-width: 2ch;
+  color: var(--mute);
+  font-family: var(--disp);
+}
+.xsoc-today {
+  margin-top: var(--s3);
+  gap: 6px;
+}
+.xsoc-today .ghost {
+  min-height: 36px;
+  padding: 0 12px;
+}
+.xsoc-tm {
+  font-size: var(--t1);
+}

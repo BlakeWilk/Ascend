@@ -1,0 +1,39 @@
+# Ascend tester leaderboard.
+# Testers tap "Submit my rank" in the app, which opens a pre-filled GitHub issue titled "[rank] ..."
+# with an ascend-rank block. This workflow validates it, updates leaderboard.json on the default branch,
+# comments the board position and closes the issue. See docs/SOCIAL.md.
+#
+# Security: no third-party actions, and issue text never touches a shell. It is read only inside
+# .github/scripts/leaderboard.mjs as a JavaScript string.
+name: Tester leaderboard
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+# No concurrency group on purpose: GitHub keeps only one pending run per group and cancels the rest,
+# which would silently drop submissions. Simultaneous runs are safe because the script retries on
+# 409/422 write conflicts against the latest leaderboard.json.
+
+jobs:
+  rank:
+    if: >-
+      github.event.issue.state == 'open' &&
+      !github.event.issue.pull_request &&
+      (contains(github.event.issue.labels.*.name, 'leaderboard') || startsWith(github.event.issue.title, '[rank]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { run } = await import(process.env.GITHUB_WORKSPACE + '/.github/scripts/leaderboard.mjs');
+            await run({ github, context, core });

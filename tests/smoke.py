@@ -24,7 +24,7 @@ def clear(pg, secs=6):
 def main():
     errors = []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path='/usr/bin/google-chrome')
         page = browser.new_page(viewport={'width': 390, 'height': 844})
         page.on('pageerror', lambda e: errors.append(str(e)))
 
@@ -48,11 +48,11 @@ def main():
         page.locator('#dlist .qrb').first.click()
         clear(page, 4)
 
-        for tab in ['today', 'gates', 'player', 'shop']:
+        for tab in ['today', 'gates', 'dungeons', 'player', 'shop']:
             page.click('.tabs [data-id=%s]' % tab)
             page.wait_for_timeout(300)
         page.click('.tabs [data-id=player]')
-        for sub in ['classes', 'charts', 'skills', 'stats', 'record']:
+        for sub in ['classes', 'charts', 'skills', 'collection', 'stats', 'record', 'party']:
             page.click('.psub [data-id=%s]' % sub)
             page.wait_for_timeout(300)
 

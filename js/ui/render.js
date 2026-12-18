@@ -1464,6 +1464,7 @@ document.addEventListener('click', (e) => {
     n = b.dataset.n;
   mark = S.lvl;
   rmark = rankOf(S.lvl);
+  if (typeof extAction === 'function' && extAction(a, id, n, b)) return;
   if (a === 'qs') {
     openQS();
     return;

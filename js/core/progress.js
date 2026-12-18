@@ -171,6 +171,7 @@ function reconcile() {
     }
   }
   checkPromo();
+  if (typeof extCall === 'function') extCall('onReconcile');
   if (last) toast(last);
 }
 function commit() {
@@ -260,6 +261,7 @@ function rollover() {
     msgs = [];
   trc = null;
   S.dh[prev] = todayRec();
+  if (pass) S.dh[prev].p = 1; // rest pass: features treat the day as paused, not missed
   trc = null;
   checkGates();
   let missed = false,
@@ -278,7 +280,19 @@ function rollover() {
     gaps++;
   }
   if (gaps) missed = true;
-  if (missed) {
+  const xg = missed && typeof extGuard === 'function' ? extGuard({ prev, done: d, total: n, gaps }) : null;
+  if (missed && xg) {
+    S.streak++;
+    S.best = Math.max(S.best, S.streak);
+    log('Streak protected by ' + (xg.guardName || xg.id));
+    msgs.push(
+      xg.guardMissMsg || {
+        head: 'System',
+        title: 'Streak protected',
+        lines: ['A missed day was forgiven. Your streak holds at ' + S.streak + '.'],
+      },
+    );
+  } else if (missed) {
     const wk = weekKey(prev);
     if (!gaps && S.inv.shield > 0) {
       S.inv.shield--;
@@ -392,5 +406,7 @@ function rollover() {
       ],
     });
   }
+  if (typeof extCall === 'function')
+    extCall('onDayEnd', { prev, today: t, done: d, total: n, missed, gaps, streak: S.streak, msgs });
   msgs.forEach(notify);
 }

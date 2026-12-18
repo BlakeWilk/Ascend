@@ -122,7 +122,7 @@ function setTab(id) {
     requestAnimationFrame(() => scrollTo({ top: scrollY + pt.getBoundingClientRect().top - tb.offsetHeight - 20 }));
   }
   for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected', b.dataset.id === id);
-  for (const p of ['today', 'gates', 'player', 'shop', 'settings']) $('p-' + p).hidden = p !== id;
+  for (const p of ['today', 'gates', 'dungeons', 'player', 'shop', 'settings']) $('p-' + p).hidden = p !== id;
 }
 
 const CCOL = { fighter: '#FF7A45', ranger: '#4FE3B0', monk: '#A99BFF', merchant: '#F2C35B', breaker: '#FF5FA2' },
@@ -289,6 +289,7 @@ function render(soft) {
   renderShop();
   renderProgress();
   renderReport();
+  if (typeof extCall === 'function') extCall('onRender');
 }
 const restSec = (e) => {
   const m = String(e.rest || '').match(/(\d+)/);

@@ -352,6 +352,12 @@ const OB = (() => {
       'At class level 10, 25, 45 and 70 a trial opens here. Pass it to change jobs and boost your class bonus.',
     ],
     [
+      'dungeons',
+      () => document.getElementById('xDung'),
+      'Dungeons',
+      'Short 3 to 5 day runs built around one habit, with a story floor each day. Miss a day and the run fails.',
+    ],
+    [
       'player',
       () => document.querySelector('#job .stat.curc') || document.getElementById('job'),
       'Classes',

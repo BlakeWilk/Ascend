@@ -1,0 +1,7 @@
+/* x-system styles */
+.sysmk{display:inline-block;margin:0 0 8px;padding:2px 8px;border:1px solid var(--rc,#5aa9ff);border-radius:4px;font:600 11px/1.4 Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rc,#5aa9ff)}
+.sysmk.red{border-color:#ff5a6a;color:#ff5a6a}
+.sysmk.gold{border-color:#f5c451;color:#f5c451}
+#xSysFeed li.sysf{display:grid;gap:2px;border-left:2px solid var(--rc,#5aa9ff);padding-left:8px}
+#xSysFeed li.sysf.red{border-left-color:#ff5a6a}
+#xSysFeed li.sysf.gold{border-left-color:#f5c451}

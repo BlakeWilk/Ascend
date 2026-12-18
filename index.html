@@ -17,6 +17,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/x-system.css">
+<link rel="stylesheet" href="css/x-hidden.css">
+<link rel="stylesheet" href="css/x-summons.css">
+<link rel="stylesheet" href="css/x-dungeons.css">
+<link rel="stylesheet" href="css/x-tree.css">
+<link rel="stylesheet" href="css/x-social.css">
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
@@ -50,6 +56,7 @@
 <div class="tabs" role="tablist">
 <button role="tab" data-a="tab" data-id="today" aria-selected="true">Today</button>
 <button role="tab" data-a="tab" data-id="gates" aria-selected="false">Gates</button>
+<button role="tab" data-a="tab" data-id="dungeons" aria-selected="false">Dungeons</button>
 <button role="tab" data-a="tab" data-id="player" aria-selected="false">Player</button>
 <button role="tab" data-a="tab" data-id="shop" aria-selected="false">Shop</button>
 <button role="tab" data-a="tab" data-id="settings" aria-selected="false" aria-label="Settings" title="Settings" class="gear"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
@@ -58,6 +65,7 @@
 <div class="panel" id="p-today" role="tabpanel">
 <div class="ph"><div><h3 id="dayh">Today</h3><p id="dsub"></p></div><button class="ghost" id="editB" data-a="edit">Edit</button></div>
 <div id="pen"></div>
+<div id="xToday"><div id="xTodaySys"></div><div id="xTodayHidden"></div><div id="xTodayDung"></div><div id="xTodayParty"></div></div>
 <div id="mainq"></div>
 <div id="chains"></div>
 <ul class="list" id="dlist"></ul>
@@ -99,8 +107,13 @@
 <h4>History</h4><ul class="mini" id="ghist"></ul>
 </div>
 
+<div class="panel" id="p-dungeons" role="tabpanel" hidden>
+<div class="ph"><div><h3>Dungeons</h3></div></div>
+<div class="list" id="xDung"></div>
+</div>
+
 <div class="panel" id="p-player" role="tabpanel" hidden>
-<div class="psub" role="tablist" aria-label="Player sections"><button role="tab" data-a="ps" data-id="classes" aria-selected="true">Classes</button><button role="tab" data-a="ps" data-id="charts" aria-selected="false">Progress</button><button role="tab" data-a="ps" data-id="skills" aria-selected="false">Skills & titles</button><button role="tab" data-a="ps" data-id="stats" aria-selected="false">Stats</button><button role="tab" data-a="ps" data-id="record" aria-selected="false">Record</button></div>
+<div class="psub" role="tablist" aria-label="Player sections"><button role="tab" data-a="ps" data-id="classes" aria-selected="true">Classes</button><button role="tab" data-a="ps" data-id="charts" aria-selected="false">Progress</button><button role="tab" data-a="ps" data-id="skills" aria-selected="false">Skills & titles</button><button role="tab" data-a="ps" data-id="collection" aria-selected="false">Collection</button><button role="tab" data-a="ps" data-id="stats" aria-selected="false">Stats</button><button role="tab" data-a="ps" data-id="record" aria-selected="false">Record</button><button role="tab" data-a="ps" data-id="party" aria-selected="false">Party</button></div>
 <div class="psec" data-ps="classes">
 <h4 style="margin-top:0">Classes</h4><div class="list" id="job"></div>
 <section class="setc" id="pPen"><h4 style="margin-top:0">Penalties</h4>
@@ -115,8 +128,13 @@
 <div id="vbody"></div>
 </div>
 <div class="psec" data-ps="skills" hidden>
-<h4 style="margin-top:0">Skills</h4><p class="note" style="margin-top:-4px" id="spl"></p><div class="list" id="skills" style="margin-top:10px"></div>
+<div id="xTree"></div>
+<h4>Skills</h4><p class="note" style="margin-top:-4px" id="spl"></p><div class="list" id="skills" style="margin-top:10px"></div>
 <h4>Titles</h4><div class="list" id="titles"></div>
+</div>
+<div class="psec" data-ps="collection" hidden>
+<h4 style="margin-top:0">Summons</h4><div id="xSumm"></div>
+<h4>Hidden quests</h4><div id="xHidden"></div>
 </div>
 <div class="psec" data-ps="stats" hidden>
 <h4 style="margin-top:0">Real stats</h4>
@@ -150,7 +168,12 @@
 <div class="chip"><b id="k2">0</b><span>Perfect days</span></div>
 <div class="chip"><b id="k3">0</b><span>Quests cleared</span></div>
 </div>
+<h4>System messages</h4><label class="meta" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="xSysMute" data-a="xsysmute"> Mute minor messages (alerts and rewards still show)</label><ul class="mini" id="xSysFeed"></ul>
 <h4>System log</h4><ul class="mini" id="log"></ul>
+</div>
+<div class="psec" data-ps="party" hidden>
+<h4 style="margin-top:0">Party</h4><div id="xParty"></div>
+<h4>Tester rankings</h4><div id="xBoard"></div>
 </div>
 
 </div>
@@ -273,6 +296,7 @@
 <script src="js/core/rules.js"></script>
 <script src="js/core/progress.js"></script>
 <script src="js/ui/notices.js"></script>
+<script src="js/features/ext.js"></script>
 <script src="js/features/avatar.js"></script>
 <script src="js/features/photos.js"></script>
 <script src="js/features/reminders.js"></script>
@@ -280,6 +304,12 @@
 <script src="js/features/charts.js"></script>
 <script src="js/features/goals.js"></script>
 <script src="js/features/moments.js"></script>
+<script src="js/features/x-system.js"></script>
+<script src="js/features/x-hidden.js"></script>
+<script src="js/features/x-summons.js"></script>
+<script src="js/features/x-dungeons.js"></script>
+<script src="js/features/x-tree.js"></script>
+<script src="js/features/x-social.js"></script>
 <script src="js/ui/render.js"></script>
 <script src="js/features/onboarding.js"></script>
 <script src="js/ui/events.js"></script>

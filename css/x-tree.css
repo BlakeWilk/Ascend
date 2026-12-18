@@ -1,0 +1,125 @@
+/* x-tree styles: per-class skill trees (Player → Skills, #xTree) */
+#xTree:empty {
+  display: none;
+}
+.xtre {
+  margin-bottom: var(--s3);
+}
+.xtre-grid {
+  display: grid;
+  column-gap: 6px;
+  row-gap: 20px;
+  margin: 4px 0 var(--s2);
+}
+.xtre-hd {
+  grid-row: 1;
+  margin-bottom: -10px;
+  text-align: center;
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: var(--t1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.xtre-n {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 62px;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 1px solid color-mix(in srgb, var(--glow) 30%, transparent);
+  background: var(--pan);
+  color: var(--dim);
+  font: inherit;
+  font-size: var(--t1);
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.xtre-n b {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+/* connector to the parent node above (same branch, previous tier) */
+.xtre-n.kid::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  top: -21px;
+  width: 2px;
+  height: 20px;
+  background: color-mix(in srgb, var(--glow) 25%, transparent);
+}
+.xtre-n.own.kid::before,
+.xtre-n.full.kid::before {
+  background: var(--glow);
+  box-shadow: 0 0 6px var(--glow);
+}
+.xtre-n.lock {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.xtre-n.open {
+  border-color: var(--line2);
+  color: var(--ink);
+  box-shadow: inset 0 0 10px color-mix(in srgb, var(--glow) 18%, transparent);
+}
+.xtre-n.own,
+.xtre-n.full {
+  border-color: var(--glow);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--glow) 14%, var(--pan));
+}
+.xtre-n.full {
+  box-shadow: 0 0 12px -4px var(--glow);
+}
+.xtre-n.sel {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.xtre-pips {
+  display: flex;
+  gap: 3px;
+}
+.xtre-pips i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--line2);
+  transform: rotate(45deg);
+}
+.xtre-pips i.on {
+  background: var(--glow);
+  border-color: var(--glow);
+  box-shadow: 0 0 4px var(--glow);
+}
+.xtre-lv {
+  font-size: 11px;
+  color: var(--mute);
+}
+.xtre-det {
+  margin: 4px 0 var(--s2);
+  padding: var(--s3);
+  border: 1px solid var(--line2);
+  background: var(--well);
+}
+.xtre-why {
+  margin-top: 6px;
+  color: var(--gold);
+}
+.xtre-h {
+  margin: var(--s3) 0 4px;
+}
+.xtre-act {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--t1);
+}

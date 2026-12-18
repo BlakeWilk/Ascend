@@ -1,13 +1,15 @@
 // Ascend configuration. Edit these values before you deploy.
 const APP = {
   name: 'Ascend',
-  version: '0.1.0',
+  version: '0.2.2',
   channel: 'beta',
   // Where testers send feedback. Fill in one of these (email is easiest for testers):
   //   feedbackEmail: 'you@example.com'
   //   feedbackUrl:   'https://github.com/YOUR-USERNAME/ascend/issues/new'  (or a Google Form link)
   feedbackEmail: '',
   feedbackUrl: '',
+  // GitHub repository as 'GITHUB-USERNAME/ascend', used for rankings and party. See docs/SOCIAL.md.
+  repo: '',
 };
 
 // Error log for beta diagnostics. Kept on the device (last 20), never sent anywhere on its own.

@@ -15,7 +15,8 @@ html = html
   .replace(/<link rel="apple-touch-icon"[^>]*>\n?/, '');
 
 // Inline the stylesheet.
-html = html.replace(/<link rel="stylesheet" href="css\/app\.css">/, () => '<style>\n' + readFileSync(join(root, 'css/app.css'), 'utf8') + '</style>');
+// Inline every local stylesheet (css/app.css and the feature css/x-*.css files).
+html = html.replace(/<link rel="stylesheet" href="(css\/[^"]+\.css)">/g, (_, f) => '<style>\n' + readFileSync(join(root, f), 'utf8') + '</style>');
 
 // Inline the scripts in order, as one script so they share scope exactly as they do in the browser.
 const srcs = [...html.matchAll(/<script src="([^"]+)"><\/script>\n?/g)].map((m) => m[1]);
