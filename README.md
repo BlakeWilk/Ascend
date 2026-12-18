@@ -66,6 +66,13 @@ Open `js/config.js` and fill in one of these:
 
 The diagnostic summary holds the version, device, class, level, days played and recent errors. It never includes names, numbers or notes.
 
+## Branches
+
+- **development**: work in progress. Every change gets committed here as it's made, so nothing is lost, and the Claude copy of Ascend is built from this branch.
+- **main**: what testers get. GitHub Pages publishes this branch, so it only changes when a release is pushed.
+
+To release: merge `development` into `main` with the new version number set (see the checklist below), then push `main`.
+
 ## Release checklist
 
 1. Bump the version in **both** `js/config.js` (`APP.version`) and `sw.js` (`VERSION`).
