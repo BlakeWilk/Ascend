@@ -1,14 +1,5 @@
 # Changelog
 
-## 0.1.2 beta (2026-12-17)
-
-- Send feedback now opens an email to the developer with a report template and the diagnostic summary.
-
-## 0.1.1 beta (2026-12-17)
-
-- Class picker: click or tap a card (or its dot) to select it, with a Selected highlight. Works on desktop screens where all four cards fit, and with the keyboard.
-- The browser's "keep storage" request now waits until after setup, so Firefox no longer shows a prompt on first open.
-
 ## 0.1.0 beta (2026-12-16)
 
 First beta.
@@ -23,4 +14,5 @@ First beta.
 - **Reminders:** built in (shown while the app is open on the web).
 - **Settings:** profile, reminders, quests, display, effects, data and backup, help.
 - **Start-up sequence:** a welcome for new players (the awakening, then a class picker), a guided tour that moves through every screen, the First Steps tutorial gate with three starter quests (+150 XP, +50 gold, title: Awakened), and a license-scan login each time the app opens (can be turned off in Settings → Display).
-- **Beta tools:** version label, welcome notice, Send feedback, diagnostic info, error log, offline support and update prompts.
+- **Beta tools:** version label, welcome notice, Send feedback by email, diagnostic info, error log, offline support and update prompts.
+- The class picker works by click, tap, swipe or keyboard on any screen size.

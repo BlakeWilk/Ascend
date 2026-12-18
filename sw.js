@@ -1,6 +1,6 @@
 // Ascend service worker: works offline and updates cleanly.
 // Bump VERSION on every release (keep it in step with js/config.js) so phones pick up the new files.
-const VERSION = '0.1.2';
+const VERSION = '0.1.0';
 const CACHE = 'ascend-' + VERSION;
 const FONTS = 'ascend-fonts';
 const ASSETS = [
