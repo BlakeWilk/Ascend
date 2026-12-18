@@ -1,6 +1,6 @@
 // Ascend service worker: works offline and updates cleanly.
 // Bump VERSION on every release (keep it in step with js/config.js) so phones pick up the new files.
-const VERSION = '0.1.0';
+const VERSION = '0.1.3';
 const CACHE = 'ascend-' + VERSION;
 const FONTS = 'ascend-fonts';
 const ASSETS = [
@@ -8,12 +8,19 @@ const ASSETS = [
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
+  'css/x-system.css',
+  'css/x-hidden.css',
+  'css/x-summons.css',
+  'css/x-dungeons.css',
+  'css/x-tree.css',
+  'css/x-social.css',
   'js/config.js',
   'js/features/backgrounds.js',
   'js/core/data.js',
   'js/core/rules.js',
   'js/core/progress.js',
   'js/ui/notices.js',
+  'js/features/ext.js',
   'js/features/avatar.js',
   'js/features/photos.js',
   'js/features/reminders.js',
@@ -21,6 +28,12 @@ const ASSETS = [
   'js/features/charts.js',
   'js/features/goals.js',
   'js/features/moments.js',
+  'js/features/x-system.js',
+  'js/features/x-hidden.js',
+  'js/features/x-summons.js',
+  'js/features/x-dungeons.js',
+  'js/features/x-tree.js',
+  'js/features/x-social.js',
   'js/features/onboarding.js',
   'js/ui/render.js',
   'js/ui/events.js',

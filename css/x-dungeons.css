@@ -1,0 +1,70 @@
+/* x-dungeons styles */
+#xTodayDung:not(:empty) {
+  margin: var(--s3) 0;
+}
+.xdun .tt,
+.xdun-act .tt {
+  flex: 1;
+  min-width: 0;
+}
+.xdun-beat {
+  margin: var(--s2) 0 0;
+  font-style: italic;
+  color: var(--hi);
+  border-left: 2px solid var(--line2);
+  padding-left: var(--s2);
+}
+.xdun-auto {
+  color: var(--glow);
+}
+.xdun-ok {
+  color: var(--gold);
+}
+.xdun-strip {
+  display: flex;
+  gap: var(--s1);
+  margin: var(--s3) 0 var(--s2);
+}
+.xdun-strip span {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font: 700 var(--t1) / 1 var(--disp);
+  color: var(--mute);
+  background: var(--well);
+  border: 1px solid var(--line);
+}
+.xdun-strip span.cur {
+  color: var(--ink);
+  border-color: var(--glow);
+  box-shadow: inset 0 0 10px color-mix(in srgb, var(--glow) 35%, transparent);
+}
+.xdun-strip span.ok {
+  color: var(--on);
+  background: var(--glow);
+  border-color: var(--glow);
+}
+.xdun-strip span.boss {
+  border-color: color-mix(in srgb, var(--red) 70%, transparent);
+}
+.xdun-strip span.boss.ok {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.xdun-hist li {
+  border-left: 2px solid var(--line);
+  padding-left: var(--s2);
+  margin: var(--s1) 0;
+}
+.xdun-hist li.xdun-cleared {
+  border-left-color: var(--gold);
+}
+.xdun-hist li.xdun-failed {
+  border-left-color: var(--red);
+}
+#xDung > .gate + .gate,
+#xDung > .note + .gate {
+  margin-top: var(--s3);
+}

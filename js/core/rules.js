@@ -236,6 +236,7 @@ function mult(tag, sess) {
   if (has('still') && tag === 'dis') m += 0.25;
   if (S.today && S.today.boost && S.today.boost === cc && cm && cm[tag]) m += 0.5;
   if (S.today && S.today.boost === 'breaker' && subOn() && CLASSES.breaker.m[tag]) m += 0.5;
+  if (typeof extSum === 'function') m = extSum('xpMult', m, tag, sess);
   if (S.today && S.today.potion) m *= 2;
   return S.penalty ? m * 0.5 : m;
 }
@@ -250,12 +251,17 @@ function goldMult() {
       0.05 * tr +
       ((t && t.m.gold) || 0) +
       (has('comp') ? 0.15 : 0) +
-      (S.today && S.today.boost === 'merchant' && cc === 'merchant' ? 0.25 : 0)) *
+      (S.today && S.today.boost === 'merchant' && cc === 'merchant' ? 0.25 : 0) +
+      (typeof extSum === 'function' ? extSum('goldMult', 0) : 0)) *
     (S.today && S.today.event === 'gold' ? 2 : 1);
   return S.penalty ? m * 0.5 : m;
 }
 function penFactor() {
-  return (has('iron') ? 0.5 : 1) * (TITLES[S.title] && TITLES[S.title].m.pen ? 0.5 : 1);
+  return (
+    (has('iron') ? 0.5 : 1) *
+    (TITLES[S.title] && TITLES[S.title].m.pen ? 0.5 : 1) *
+    (typeof extProd === 'function' ? extProd('penMult') : 1)
+  );
 }
 function flex() {
   const p = S.prof;

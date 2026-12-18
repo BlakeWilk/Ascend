@@ -1,0 +1,19 @@
+/* x-summons styles: Echoes (Player → Collection) */
+#xSumm .xsum-intro{margin:0 0 10px}
+.xsum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.xsum-card{--xc:var(--glow);position:relative;display:grid;justify-items:center;text-align:center;gap:3px;padding:12px 10px;background:linear-gradient(var(--pan2),var(--pan2)) padding-box,linear-gradient(160deg,var(--xc),color-mix(in srgb,var(--xc) 10%,transparent) 60%) border-box;border:1px solid transparent;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:inset 0 0 24px color-mix(in srgb,var(--xc) 10%,transparent)}
+.xsum-card .bar{width:100%;height:5px;margin-top:4px}
+.xsum-card .bar i,.xsum-form .bar i{background:var(--xc);box-shadow:0 0 8px var(--xc)}
+.xsum-em{width:64px;height:64px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--xc) 60%,transparent));animation:xsum-bob 4s ease-in-out infinite}
+.xsum-n{font-family:var(--disp);font-size:var(--t4);line-height:1.1;color:var(--ink)}
+.xsum-s{font-family:var(--disp);font-weight:600;font-size:var(--t2);color:var(--xc)}
+.xsum-st{margin-top:4px;padding:2px 8px;border:1px solid var(--xc);font:600 11px/1.5 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--xc)}
+.xsum-card.z{filter:grayscale(.85);opacity:.55;box-shadow:none}
+.xsum-card.z .xsum-em{animation:none}
+.xsum-card.z .xsum-st{border-style:dashed}
+.xsum-bonus{margin:10px 0 0}
+.xsum-h{margin:14px 0 6px;font-family:var(--disp);font-size:var(--t3);color:var(--dim)}
+.xsum-form{--xc:var(--glow);display:grid;gap:6px;padding:8px 10px;border-left:2px solid var(--xc);background:var(--well)}
+.xsum-form .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+@keyframes xsum-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.xsum-em{animation:none}}

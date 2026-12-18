@@ -2,7 +2,7 @@
 
 Thanks for testing Ascend! It's a habit tracker that works like an RPG: you pick a class, clear real daily quests (training, sleep, steps, money habits), level up, rank up and change jobs. This is **v0.1.0**, an early build, so expect rough edges. Your feedback shapes what comes next.
 
-**App link:** https://blakewilk.github.io/Ascend/
+**App link:** https://YOUR-USERNAME.github.io/ascend/
 
 ## Install it (2 minutes)
 
